@@ -33,7 +33,14 @@ do{
         {
             Console.Write(archiv.ToString());
         }
-        
+        List<string> lineasCsv = new List<string>() {"Nombre; Tamaño (KB) ; Fecha de modificacion"}; 
+        foreach(Archivos archiv in listaArchivos) // se recorre la lista
+        {
+            string linea = $"{archiv.Nombre};{archiv.Tamaño:F2} ;{archiv.FechaModificacion:yyyy-mm-dd HH:mm:ss}";
+            lineasCsv.Add(linea);
+        }
+        string rutaSalida = Path.Combine(ruta, "reporte_archivos.csv");
+        File.WriteAllLines(rutaSalida,lineasCsv, System.Text.Encoding.UTF8);
     }
     else
     {
